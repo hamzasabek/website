@@ -7,7 +7,8 @@ export const CATEGORIES = [
   { id: 'talks', index: 6, number: '06', en: 'Talks', fr: 'Communications' },
   { id: 'teaching', index: 7, number: '07', en: 'Teaching', fr: 'Enseignements' },
   { id: 'skills', index: 8, number: '08', en: 'Skills', fr: 'Compétences' },
-  { id: 'more', index: 9, number: '09', en: 'More', fr: 'Plus' },
+  { id: 'photography', index: 9, number: '09', en: 'Photography', fr: 'Photographie' },
+  { id: 'more', index: 10, number: '10', en: 'More', fr: 'Plus' },
 ];
 
 export function getCategoryIndex(id) {

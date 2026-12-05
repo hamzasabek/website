@@ -7,6 +7,7 @@ import RichLatexText, {
   StructuredBullet,
 } from './RichLatexText';
 import HeroSection from './HeroSection';
+import PhotographySection from './PhotographySection';
 
 function SectionHeader({ number, title, footnote }) {
   return (
@@ -136,12 +137,18 @@ export default function CvSections({
           <section id="publications" className="cv-section cv-section-single">
             <SectionHeader number="03" title={sections.publications.title} />
             <div className="cv-list-framed">
-              {sections.publications.entries.map((entry, idx) => {
+              {sections.publications.entries.map((entry, idx, all) => {
                 const metrics = extractMetrics(entry.tokens);
+                // Number within each LaTeX group (Peer-reviewed, Acknowledged…) so groups stay distinct
+                const groupStart = all.findIndex((e) => e.label === entry.label);
                 return (
-                  <article key={idx} className="cv-pub-row">
+                  <React.Fragment key={idx}>
+                  {entry.explicitLabel && (
+                    <div className="cv-skill-label etiquette">{entry.explicitLabel}</div>
+                  )}
+                  <article className="cv-pub-row">
                     <div className="cv-pub-index number">
-                      {String(idx + 1).padStart(2, '0')}
+                      {String(idx - groupStart + 1).padStart(2, '0')}
                     </div>
                     <div className="cv-pub-content">
                       <div className="cv-pub-citation">
@@ -158,6 +165,7 @@ export default function CvSections({
                       )}
                     </div>
                   </article>
+                  </React.Fragment>
                 );
               })}
             </div>
@@ -311,12 +319,15 @@ export default function CvSections({
           </section>
         )}
 
-        {/* 09 · MORE (Academic Service, Additional Training, Internships, References) */}
+        {/* 09 · PHOTOGRAPHY */}
+        {categoryId === 'photography' && <PhotographySection lang={lang} />}
+
+        {/* 10 · MORE (Academic Service, Additional Training, Internships, References) */}
         {categoryId === 'more' && (
           <div className="cv-more-stack">
             {sections.service && (
               <section id="service" className="cv-section">
-                <SectionHeader number="09.1" title={sections.service.title} />
+                <SectionHeader number="10.1" title={sections.service.title} />
                 <div className="cv-timeline">
                   {sections.service.entries.map((entry, idx) => (
                     <div key={idx} className="cv-two-col-row cv-compact-row">
@@ -332,7 +343,7 @@ export default function CvSections({
 
             {sections.training && (
               <section id="training" className="cv-section">
-                <SectionHeader number="09.2" title={sections.training.title} />
+                <SectionHeader number="10.2" title={sections.training.title} />
                 <div className="cv-timeline">
                   {sections.training.entries.map((entry, idx) => (
                     <div key={idx} className="cv-two-col-row cv-compact-row">
@@ -348,7 +359,7 @@ export default function CvSections({
 
             {sections.internships && (
               <section id="internships" className="cv-section">
-                <SectionHeader number="09.3" title={sections.internships.title} />
+                <SectionHeader number="10.3" title={sections.internships.title} />
                 <div className="cv-timeline">
                   {sections.internships.entries.map((entry, idx) => (
                     <div key={idx} className="cv-two-col-row cv-compact-row">
@@ -364,7 +375,7 @@ export default function CvSections({
 
             {sections.references && (
               <section id="references" className="cv-section">
-                <SectionHeader number="09.4" title={sections.references.title} />
+                <SectionHeader number="10.4" title={sections.references.title} />
                 <Row className="g-3">
                   {sections.references.entries.map((entry, idx) => (
                     <Col md={4} key={idx}>
