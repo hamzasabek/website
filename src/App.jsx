@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Container } from 'react-bootstrap';
-import { Theme, Button } from '@carbon/react';
-import { ChevronRight, DocumentExport } from '@carbon/icons-react';
+import { Theme } from '@carbon/react';
+import { ChevronRight } from '@carbon/icons-react';
 import { animate } from 'animejs';
 import enTexRaw from '../main_master_EN.tex?raw';
 import frTexRaw from '../main_master_FR.tex?raw';
@@ -9,7 +9,6 @@ import { parseCvTex } from './utils/cvTexParser';
 import { CATEGORIES, getCategoryIndex } from './data/categories';
 import SiteHeader from './components/SiteHeader';
 import CvSections from './components/CvSections';
-import LatexCvModal from './components/LatexCvModal';
 
 function getInitialCategory() {
   if (typeof window === 'undefined') return 'profile';
@@ -21,7 +20,6 @@ function getInitialCategory() {
 export default function App() {
   const [lang, setLang] = useState('en');
   const [themeMode, setThemeMode] = useState('white');
-  const [latexModalOpen, setLatexModalOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState(getInitialCategory);
   const [transitionDir, setTransitionDir] = useState('ltr'); // 'ltr' (left-to-right + up) or 'rtl' (right-to-left + up)
 
@@ -119,7 +117,6 @@ export default function App() {
   // Mouse drag & touch swipe handlers for switching categories
   const handlePointerDown = useCallback(
     (e) => {
-      if (latexModalOpen) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
 
       // Don't hijack clicks on interactive controls, links, or code blocks
@@ -138,7 +135,7 @@ export default function App() {
         pointerId: e.pointerId,
       };
     },
-    [latexModalOpen]
+    []
   );
 
   const handlePointerMove = useCallback((e) => {
@@ -206,7 +203,6 @@ export default function App() {
   // Horizontal trackpad two-finger swipe support
   const handleWheel = useCallback(
     (e) => {
-      if (latexModalOpen) return;
       const absX = Math.abs(e.deltaX);
       const absY = Math.abs(e.deltaY);
       if (absX < 36 || absX <= absY * 1.8) return;
@@ -224,13 +220,12 @@ export default function App() {
         goPrev();
       }
     },
-    [goNext, goPrev, latexModalOpen]
+    [goNext, goPrev]
   );
 
   // Keyboard Left / Right arrow navigation when modal is closed
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (latexModalOpen) return;
       const tag = e.target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
       if (e.key === 'ArrowLeft') {
@@ -244,12 +239,7 @@ export default function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [goPrev, goNext, latexModalOpen]);
-
-  const footerNote =
-    lang === 'fr'
-      ? 'Source directe : main_master_FR.tex & main_master_EN.tex'
-      : 'Parsed directly from main_master_EN.tex & main_master_FR.tex';
+  }, [goPrev, goNext]);
 
   const prevLabel = prevCategory[lang] || prevCategory.en;
   const nextLabel = nextCategory[lang] || nextCategory.en;
@@ -264,7 +254,6 @@ export default function App() {
           onToggleTheme={() =>
             setThemeMode((prev) => (prev === 'white' ? 'g100' : 'white'))
           }
-          onOpenLatexModal={() => setLatexModalOpen(true)}
           activeCategory={activeCategory}
           onSelectCategory={handleSelectCategory}
         />
@@ -304,7 +293,6 @@ export default function App() {
                 categoryId={activeCategory}
                 data={activeData}
                 lang={lang}
-                onOpenLatexModal={() => setLatexModalOpen(true)}
               />
             </main>
 
@@ -312,34 +300,14 @@ export default function App() {
             <footer className="cv-footer">
               <Container className="cv-container">
                 <div className="cv-footer-inner">
-                  <div>
-                    <div className="cv-footer-name etiquette">
-                      HAMZA SABEK · <span className="number">2026</span>
-                    </div>
-                    <p className="cv-footer-note">{footerNote}</p>
-                  </div>
-                  <div className="cv-footer-actions no-print">
-                    <Button
-                      kind="ghost"
-                      size="sm"
-                      onClick={() => setLatexModalOpen(true)}
-                      renderIcon={DocumentExport}
-                    >
-                      {lang === 'fr' ? 'Source LaTeX' : 'LaTeX Source'}
-                    </Button>
+                  <div className="cv-footer-name etiquette">
+                    HAMZA SABEK · <span className="number">2026</span>
                   </div>
                 </div>
               </Container>
             </footer>
           </div>
         </div>
-
-        <LatexCvModal
-          open={latexModalOpen}
-          onClose={() => setLatexModalOpen(false)}
-          lang={lang}
-          rawTex={activeData.rawTex}
-        />
       </div>
     </Theme>
   );

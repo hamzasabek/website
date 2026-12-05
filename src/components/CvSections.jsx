@@ -38,7 +38,6 @@ export default function CvSections({
   categoryId,
   data,
   lang,
-  onOpenLatexModal,
 }) {
   const { sections } = data;
   const [selectedTalkCategory, setSelectedTalkCategory] = useState('ALL');
@@ -75,7 +74,7 @@ export default function CvSections({
   if (categoryId === 'profile') {
     return (
       <div className="cv-category-page">
-        <HeroSection data={data} lang={lang} onOpenLatexModal={onOpenLatexModal} />
+        <HeroSection data={data} lang={lang} />
       </div>
     );
   }

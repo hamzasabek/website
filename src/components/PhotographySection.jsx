@@ -3,7 +3,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Close,
-  Add,
 } from '@carbon/icons-react';
 import { getPortfolioPhotos } from '../data/photos';
 
@@ -15,9 +14,6 @@ const COPY = {
     allFilter: 'All',
     viewGrid: 'Grid',
     viewJournal: 'Journal',
-    addLocal: 'Preview local photos',
-    folderHint:
-      'Drop images into src/assets/photos/ to include them permanently.',
     closeLabel: 'Close lightbox',
     prevPhoto: 'Previous photo',
     nextPhoto: 'Next photo',
@@ -29,9 +25,6 @@ const COPY = {
     allFilter: 'Toutes',
     viewGrid: 'Grille',
     viewJournal: 'Journal',
-    addLocal: 'Prévisualiser des photos',
-    folderHint:
-      'Déposez vos images dans src/assets/photos/ pour les intégrer de façon permanente.',
     closeLabel: 'Fermer la vue plein écran',
     prevPhoto: 'Photo précédente',
     nextPhoto: 'Photo suivante',
@@ -40,16 +33,10 @@ const COPY = {
 
 export default function PhotographySection({ lang = 'en' }) {
   const t = COPY[lang] || COPY.en;
-  const basePhotos = useMemo(() => getPortfolioPhotos(), []);
-  const [localPhotos, setLocalPhotos] = useState([]);
+  const allPhotos = useMemo(() => getPortfolioPhotos(), []);
   const [selectedSeries, setSelectedSeries] = useState('ALL');
   const [layoutMode, setLayoutMode] = useState('grid'); // 'grid' | 'journal'
   const [lightboxIndex, setLightboxIndex] = useState(null);
-
-  const allPhotos = useMemo(
-    () => [...localPhotos, ...basePhotos],
-    [localPhotos, basePhotos]
-  );
 
   const seriesList = useMemo(() => {
     const seen = [];
@@ -71,33 +58,6 @@ export default function PhotographySection({ lang = 'en' }) {
       (p) => (p.series?.[lang] || p.series?.en) === effectiveSeries
     );
   }, [allPhotos, effectiveSeries, lang]);
-
-  const handleLocalUpload = (e) => {
-    const files = Array.from(e.target.files || []);
-    if (files.length === 0) return;
-
-    const added = files.map((file, idx) => {
-      const cleanName = file.name
-        .replace(/\.[^.]+$/, '')
-        .replace(/[-_]+/g, ' ')
-        .trim();
-      const title =
-        cleanName.charAt(0).toUpperCase() + cleanName.slice(1) || 'Untitled';
-      return {
-        id: `local-${Date.now()}-${idx}`,
-        src: URL.createObjectURL(file),
-        title: { en: title, fr: title },
-        location: { en: '', fr: '' },
-        year: String(new Date().getFullYear()),
-        series: { en: 'Preview', fr: 'Aperçu' },
-        specs: file.name,
-        caption: { en: '', fr: '' },
-      };
-    });
-
-    setLocalPhotos((prev) => [...added, ...prev]);
-    e.target.value = '';
-  };
 
   // Keyboard navigation inside lightbox (stops propagation so App category arrows don't fire)
   useEffect(() => {
@@ -170,20 +130,6 @@ export default function PhotographySection({ lang = 'en' }) {
         </div>
 
         <div className="photo-toolbar-right">
-          <label className="photo-add-trigger etiquette" title={t.folderHint}>
-            <Add size={14} />
-            <span>{t.addLocal}</span>
-            <input
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={handleLocalUpload}
-              hidden
-            />
-          </label>
-
-          <span className="photo-toolbar-sep" aria-hidden="true">·</span>
-
           <button
             type="button"
             className={`cv-filter-chip etiquette ${
@@ -256,8 +202,6 @@ export default function PhotographySection({ lang = 'en' }) {
           );
         })}
       </div>
-
-      <p className="photo-folder-hint etiquette no-print">{t.folderHint}</p>
 
       {/* Full-Screen Editorial Lightbox */}
       {activePhoto && (

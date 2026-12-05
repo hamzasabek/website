@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sun, Asleep, DocumentExport, Menu, Close } from '@carbon/icons-react';
+import { Sun, Asleep, Menu, Close } from '@carbon/icons-react';
 import { CATEGORIES } from '../data/categories';
 
 export default function SiteHeader({
@@ -7,7 +7,6 @@ export default function SiteHeader({
   onToggleLang,
   themeMode,
   onToggleTheme,
-  onOpenLatexModal,
   activeCategory,
   onSelectCategory,
 }) {
@@ -57,14 +56,6 @@ export default function SiteHeader({
             aria-label={themeMode === 'white' ? 'Dark theme' : 'Light theme'}
           >
             {themeMode === 'white' ? <Asleep size={16} /> : <Sun size={16} />}
-          </button>
-          <button
-            type="button"
-            className="site-nav-util-btn"
-            onClick={onOpenLatexModal}
-            aria-label={lang === 'en' ? 'LaTeX CV source' : 'Source LaTeX'}
-          >
-            <DocumentExport size={16} />
           </button>
         </div>
       </div>
@@ -129,16 +120,6 @@ export default function SiteHeader({
             aria-label={themeMode === 'white' ? 'Dark theme' : 'Light theme'}
           >
             {themeMode === 'white' ? <Asleep size={16} /> : <Sun size={16} />}
-          </button>
-
-          <button
-            type="button"
-            className="site-nav-util-btn"
-            onClick={onOpenLatexModal}
-            title={lang === 'en' ? 'LaTeX CV source & tools' : 'Source LaTeX & outils'}
-            aria-label={lang === 'en' ? 'LaTeX CV source & tools' : 'Source LaTeX & outils'}
-          >
-            <DocumentExport size={16} />
           </button>
         </div>
       </aside>

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Container } from 'react-bootstrap';
-import { Launch, Copy, Download, Printer } from '@carbon/icons-react';
+import { Launch, Copy, Printer } from '@carbon/icons-react';
 import { animate, stagger } from 'animejs';
 import UIkit from 'uikit';
 import RichLatexText from './RichLatexText';
@@ -10,18 +10,16 @@ const UI_COPY = {
   en: {
     copyEmail: 'Copy email',
     copied: 'Email address copied to clipboard',
-    downloadTex: 'LaTeX CV (.tex)',
     printPdf: 'Print / PDF',
   },
   fr: {
     copyEmail: 'Copier l’e-mail',
     copied: 'Adresse e-mail copiée dans le presse-papiers',
-    downloadTex: 'CV LaTeX (.tex)',
     printPdf: 'Imprimer / PDF',
   },
 };
 
-export default function HeroSection({ data, lang, onOpenLatexModal }) {
+export default function HeroSection({ data, lang }) {
   const heroRef = useRef(null);
   const copy = UI_COPY[lang] || UI_COPY.en;
   const { header, sections } = data;
@@ -147,15 +145,6 @@ export default function HeroSection({ data, lang, onOpenLatexModal }) {
 
         {/* Quiet utility links */}
         <div className="hero-stagger profile-utility-links no-print">
-          <button
-            type="button"
-            className="profile-text-action etiquette"
-            onClick={onOpenLatexModal}
-          >
-            <Download size={14} />
-            <span>{copy.downloadTex}</span>
-          </button>
-
           <button
             type="button"
             className="profile-text-action etiquette"

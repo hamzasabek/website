@@ -4,6 +4,11 @@ on:
   push:
     branches: ['main']
   workflow_dispatch:
+  # Pick up CV edits made in the jobscrapper repo
+  schedule:
+    - cron: '0 5 * * *'
+  repository_dispatch:
+    types: [cv-updated]
 
 permissions:
   contents: read
@@ -20,9 +25,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      HAS_CV_TOKEN: ${{ secrets.JOBSCRAPPER_TOKEN != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # jobscrapper is private: needs a read-only token in the JOBSCRAPPER_TOKEN secret.
+      # Without it, the build uses the CVs committed in this repo.
+      - name: Fetch master CVs from jobscrapper
+        if: env.HAS_CV_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: hamzasabek/jobscrapper
+          token: ${{ secrets.JOBSCRAPPER_TOKEN }}
+          path: jobscrapper
+          sparse-checkout: documents/cv
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -35,6 +53,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          CV_SOURCE_DIR: jobscrapper/documents/cv
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
