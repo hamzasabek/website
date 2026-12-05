@@ -33,7 +33,7 @@
 \newenvironment{SectionTable}[1]{
 	\renewcommand*{\arraystretch}{1.1}
 	\setlength{\tabcolsep}{8pt}
-	\begin{longtable}{Rp{5.15in}} & #1 \\*}
+	\begin{longtable}{R>{\looseness=-1}p{5.15in}} & #1 \\*} % looseness: set each entry one line shorter when spacing allows
 {\end{longtable}\vspace{2pt}}
 
 \begin{document}
@@ -78,8 +78,8 @@
 	2026 -- present &
 	\textbf{Associate Researcher} -- LICAE, Faculty of Sport Sciences (UFR STAPS), Paris Nanterre University \href{https://licae.parisnanterre.fr/}{\faGlobe} \\
 	& \bul{Finalising the publications from my doctoral work.} \\
-	& \bul{Developing a Bayesian causal-inference pipeline for multisensory integration (postdoctoral project with Prof. H. Ehrsson, see \textit{Projects}).} \\
-	& \bul{Ran a workshop for Ph.D. students on instrumenting experiments with microcontrollers (Arduino, Teensy), March 2026.} \\
+	& \bul{ACT-BCI: how voluntary action shapes body ownership and agency (preregistered robotic rubber hand study, Bayesian causal inference).} \\
+	& \bul{StatsCool: free, open-access web platform where psychology students learn statistics by simulating experiments.} \\
 
 	2024 -- 2025 &
 	\textbf{Clinical Research Engineer} -- Institute of Neuromodulation (INM), GHU Paris Psychiatry \& Neurosciences \href{https://www.ghu-paris.fr/fr/linstitut-de-neuromodulation}{\faGlobe} \\
@@ -103,20 +103,21 @@
 
 % --- Projects ---
 \begin{SectionTable}{\headingfont Projects}
-	Research &
-	\textbf{ACT-BCI -- Perceptual and motor components of body representation through Bayesian causal inference}\newline
-	Postdoctoral project designed with Prof. Henrik Ehrsson (Brain, Body \& Self Laboratory, Karolinska Institutet, Stockholm). It asks whether perception and action rely on the same Bayesian causal inference when the rubber hand illusion creates a multisensory conflict, using custom robotic set-ups and computational modelling. Submitted to the Fyssen Foundation in 2026 and not funded; the project is ongoing at LICAE without dedicated funding. \\
-
 	Teaching &
-	\textbf{StatsCool -- Statistics for psychology and neuroscience, learned by playing} \href{https://hamzasabek.github.io/statscool/}{\faGlobe}\newline
-	A free, open-source, bilingual (English, French) website. Learners run classic psychology and neuroscience experiments in the browser (Müller-Lyer and Ebbinghaus illusions, reaction time, an inner clock, a neuron's spikes) and their own responses draw the graph. Six topics are live, from the mean and median to the binomial and exponential distributions. \\*
-	& \bul{Teaching design grounded in learning science: every topic runs four steps, each built on a mechanism with replicated effects (Discover: guided discovery with self-generated data; Explore: simulations and worked examples; Train your eye: perceptual learning with mastery and adaptive spacing; Check yourself: retrieval practice with explanatory feedback). The rationale rests on a literature review whose references and effect sizes were checked against their sources.} \\
-	& \bul{Design and development: React, D3 and Motion, built with Vite and deployed automatically to GitHub Pages (GitHub Actions); runs entirely in the browser, with no account and no server. Code under MIT, content under CC BY 4.0.} \\
-	& \bul{Next steps: complete the content beyond the six current topics, towards a full course from the mean to Bayesian multilevel models; test the site with real learners; add a backend so that learners can create an account, save their progress and follow their learning; an application for EU funding for open-source projects is in preparation.} \\
-	& \href{https://hamzasabek.github.io/statscool/}{hamzasabek.github.io/statscool} \\
+	\textbf{StatsCool -- Learning statistics by experimenting} \href{https://hamzasabek.github.io/statscool/}{\faGlobe}\newline
+	Many psychology students struggle with statistics, the foundation of the scientific method, partly because they enter with very different backgrounds. StatsCool is a free, open-access web platform (laptop or phone) where they learn statistics by simulating real experiments and interacting with data. It combines several learning methods and aims to use AI to predict and monitor learning. \href{https://hamzasabek.github.io/statscool/}{hamzasabek.github.io/statscool} \\
+
+	Research\par 2026 -- ongoing &
+	\textbf{ACT-BCI -- Action and causal inference in the bodily self} (independent project)\newline
+	Preregistered psychophysics study of how voluntary action modulates body ownership and agency, in a rubber hand paradigm crossing active and passive yoked movements with several levels of visual noise. Bodily self judgements are modelled as Bayesian causal inference with signal detection (\textit{d}', criterion) and metacognitive measures (confidence, meta-\textit{d}'). Original robotic set-up adding a motor component to the visuotactile robot of Chancel \& Ehrsson (2020; Chancel et al., 2022), so participants move the rubber hand themselves in near real time (12 ms latency). Submitted with H.~Ehrsson to the Fyssen Foundation (2026); not funded. \\
+
+	Research &
+	\textbf{Tool use and peripersonal space -- Intention in action-effect learning}\newline
+	Tool use requires learning distal (tool) as well as proximal (body) action effects. In ideomotor theory, action-effect associations appear more readily acquired or used in intention-based (free-choice) than stimulus-based (forced-choice) actions. This project tests whether intention thereby drives tool incorporation into the body schema and peripersonal space extension. \\
 \end{SectionTable}
 
 % --- Publications ---
+\enlargethispage{2\baselineskip}
 \begin{SectionTable}{\headingfont Publications}
 	Peer-reviewed &
 	\textbf{Sabek, H.}, Heurley, L. P., Brunel, L., Vanborren, H., Brouillet, T., \& Dru, V. (2025).
@@ -145,6 +146,13 @@
 	\textit{Current Psychology}.
 	\href{https://doi.org/10.1007/s12144-023-04995-2}{doi:10.1007/s12144-023-04995-2}
 	\metric{IF 2022: 2.8; Q2 Psychology}\\
+
+	Acknowledged &
+	Greenhouse-Tucknott, A., Foucault, C., Buot, A., \& Meyniel, F. (2026).
+	Pupil dynamics reflect uncertainty-driven adjustments of probability learning.
+	\textit{PLOS Computational Biology}, \textit{22}(11), e1014064.
+	\href{https://doi.org/10.1371/journal.pcbi.1014064}{doi:10.1371/journal.pcbi.1014064}
+	\metric{data collection}\\
 \end{SectionTable}
 
 % --- Talks ---
@@ -216,13 +224,13 @@
 	\textbf{Science Festival (Fête de la Science)} ``Discovering research in psychology'' -- EPN-R Federation, 13 October 2023. \\
 
 	Representation & Ph.D. student representative to the EPN-R Federation (2022--2024). \\
-	Associations & Co-founder and vice-president of the Moroccan Dyslexia Association, Oujda (2017--2018). \\
+	Associations & Co-founder and vice-president, Moroccan Dyslexia Association, Oujda (2017--2018). \\
 \end{SectionTable}
 
 % --- Training ---
 \begin{SectionTable}{\headingfont Additional Training}
 	2024 (12 h) & \textbf{Analysis of (electro-)physiological signals: theoretical and practical aspects} -- Paris Nanterre University (M. Beaurenaut, R. Mennella) \\
-	2023 (25.5 h) & \textbf{Open Brain School: neuroimaging and electrophysiology} -- Paris Brain Institute (ICM), CENIR platform (EEG/MEG, fMRI, intracranial recordings, stimulation methods) \\
+	2023 (25.5 h) & \textbf{Open Brain School: neuroimaging and electrophysiology} -- Paris Brain Institute (ICM), CENIR (EEG/MEG, fMRI, intracranial recordings, stimulation) \\
 	2023 (24 h) & \textbf{Motion capture and analysis (Qualisys, inertial sensors, MATLAB)} -- Paris-Saclay University (I. Siegler) \\
 	2023 (25 h) & \textbf{Python for Data Science, AI \& Development} -- IBM, Coursera \\
 \end{SectionTable}
@@ -246,17 +254,14 @@
 \end{SectionTable}
 
 % --- References ---
-\enlargethispage{2\baselineskip}
-\begin{SectionTable}{\headingfont References}
+\enlargethispage{3\baselineskip}
+\begin{SectionTable}{\headingfont References\hfill{\small\color{darkgray} Last updated \today}}
 	Ph.D. supervisor &
-	\textbf{Dr Loïc Heurley} (Assoc.\ Prof., HDR) -- Paul-Valéry University Montpellier 3 -- \href{mailto:heurleyloic@yahoo.fr}{heurleyloic@yahoo.fr} \\
+	\textbf{Dr Loïc Heurley} (Assoc.\ Prof., HDR) -- Univ. Montpellier 3 -- \href{mailto:heurleyloic@yahoo.fr}{heurleyloic@yahoo.fr} \\
 	Thesis committee &
 	\textbf{Prof. Vincent Dru} -- Paris Nanterre University -- \href{mailto:vincent.dru@parisnanterre.fr}{vincent.dru@parisnanterre.fr} \\
 	Jury chair &
-	\textbf{Prof. Yves Rossetti} (PU-PH) -- Lyon Neuroscience Research Center (CRNL, Inserm) -- \href{mailto:yves.rossetti@inserm.fr}{yves.rossetti@inserm.fr} \\
+	\textbf{Prof. Yves Rossetti} (PU-PH) -- CRNL, Inserm, Lyon -- \href{mailto:yves.rossetti@inserm.fr}{yves.rossetti@inserm.fr} \\
 \end{SectionTable}
-
-\vfill
-\hfill {\small\color{darkgray} Last updated \today}
 
 \end{document}

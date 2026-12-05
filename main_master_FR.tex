@@ -34,7 +34,7 @@
 \newenvironment{SectionTable}[1]{
 	\renewcommand*{\arraystretch}{1.1}
 	\setlength{\tabcolsep}{8pt}
-	\begin{longtable}{Rp{5.15in}} & #1 \\*}
+	\begin{longtable}{R>{\looseness=-1}p{5.15in}} & #1 \\*} % looseness: set each entry one line shorter when spacing allows
 {\end{longtable}\vspace{2pt}}
 
 \begin{document}
@@ -79,8 +79,8 @@
 	2026 -- à ce jour &
 	\textbf{Chercheur associé} -- LICAE, UFR STAPS, Université Paris Nanterre \href{https://licae.parisnanterre.fr/}{\faGlobe} \\
 	& \bul{Finalisation des publications issues de la thèse.} \\
-	& \bul{Développement d'un pipeline d'inférence causale bayésienne appliqué à l'intégration multisensorielle (projet postdoctoral avec le Pr H. Ehrsson, voir \textit{Projets}).} \\
-	& \bul{Animation d'un atelier doctorants sur l'instrumentation d'expériences par microcontrôleurs (Arduino, Teensy), mars 2026.} \\
+	& \bul{ACT-BCI : comment l'action volontaire module l'appartenance corporelle et l'agentivité (main en caoutchouc robotisée, inférence causale bayésienne).} \\
+	& \bul{StatsCool : plateforme web libre et gratuite où les étudiants en psychologie apprennent les statistiques en simulant des expériences.} \\
 
 	2024 -- 2025 &
 	\textbf{Ingénieur d'études cliniques} -- Institut de Neuromodulation (INM), GHU Paris Psychiatrie \& Neurosciences \href{https://www.ghu-paris.fr/fr/linstitut-de-neuromodulation}{\faGlobe} \\
@@ -104,20 +104,21 @@
 
 % --- Projets ---
 \begin{SectionTable}{\headingfont Projets}
-	Recherche &
-	\textbf{ACT-BCI -- Composantes perceptives et motrices de la représentation du corps par inférence causale bayésienne}\newline
-	Projet postdoctoral conçu avec le Pr Henrik Ehrsson (Brain, Body \& Self Laboratory, Karolinska Institutet, Stockholm). Il examine si la perception et l'action reposent sur la même inférence causale bayésienne lorsque l'illusion de la main en caoutchouc crée un conflit multisensoriel, à l'aide de dispositifs robotisés sur mesure et d'une modélisation computationnelle. Soumis à la Fondation Fyssen en 2026 et non financé ; le projet se poursuit au LICAE sans financement dédié. \\
-
 	Pédagogie &
-	\textbf{StatsCool -- les statistiques pour la psychologie et les neurosciences, apprises en jouant} \href{https://hamzasabek.github.io/statscool/}{\faGlobe}\newline
-	Site web libre, gratuit et bilingue (français, anglais). L'apprenant réalise dans son navigateur des expériences classiques de psychologie et de neurosciences (illusions de Müller-Lyer et d'Ebbinghaus, temps de réaction, horloge interne, décharges d'un neurone) et ses propres réponses dessinent le graphique. Six thèmes en ligne, de la moyenne et de la médiane aux lois binomiale et exponentielle. \\*
-	& \bul{Conception pédagogique fondée sur les sciences de l'apprentissage : chaque thème suit quatre étapes, chacune appuyée sur un mécanisme aux effets répliqués (Découvrir : découverte guidée à partir de ses propres données ; Explorer : simulations et exemples résolus ; Entraîner son œil : apprentissage perceptif avec critère de maîtrise et espacement adaptatif ; Se tester : pratique de récupération avec rétroaction explicative). Cette démarche s'appuie sur une revue de littérature dont les références et les tailles d'effet ont été vérifiées à la source.} \\
-	& \bul{Conception et développement : React, D3 et Motion, construit avec Vite et déployé automatiquement sur GitHub Pages (GitHub Actions) ; fonctionne entièrement dans le navigateur, sans compte ni serveur. Code sous licence MIT, contenu sous CC BY 4.0.} \\
-	& \bul{Perspectives : compléter le contenu au-delà des six thèmes actuels, vers un cours complet de la moyenne aux modèles bayésiens multiniveaux ; tester le site auprès d'apprenants réels ; ajouter un serveur (backend) permettant aux apprenants de créer un compte, de sauvegarder leur progression et de suivre leur apprentissage ; une demande de financement européen pour les projets open source est en préparation.} \\
-	& \href{https://hamzasabek.github.io/statscool/}{hamzasabek.github.io/statscool} \\
+	\textbf{StatsCool -- Apprendre les statistiques en expérimentant} \href{https://hamzasabek.github.io/statscool/}{\faGlobe}\newline
+	Les statistiques fondent la méthode scientifique, mais beaucoup d'étudiants en psychologie peinent à les apprendre, notamment du fait de profils d'entrée très variés. StatsCool est une plateforme web libre et gratuite (ordinateur ou téléphone) où ils apprennent en simulant de vraies expériences et en manipulant des données. Elle combine plusieurs méthodes d'apprentissage et vise à utiliser l'IA pour prédire et suivre les apprentissages. \href{https://hamzasabek.github.io/statscool/}{hamzasabek.github.io/statscool} \\
+
+	Recherche\par 2026 -- en cours &
+	\textbf{ACT-BCI -- Action et inférence causale dans le soi corporel}\newline
+	Étude psychophysique préenregistrée sur la façon dont l'action volontaire module l'appartenance corporelle et l'agentivité, par un paradigme de main en caoutchouc croisant mouvements actifs et passifs asservis (\textit{yoked}) et plusieurs niveaux de bruit visuel. Jugements sur le soi corporel modélisés en inférence causale bayésienne, avec mesures de détection du signal (\textit{d}', critère) et de métacognition (confiance, méta-\textit{d}'). Dispositif robotique original ajoutant une composante motrice au robot visuotactile de Chancel \& Ehrsson (2020 ; Chancel et al., 2022), le participant bougeant lui-même la main en quasi temps réel (latence de 12 ms). Projet indépendant, soumis avec H.~Ehrsson à la Fondation Fyssen (2026), non financé. \\
+
+	Recherche &
+	\textbf{Outils et espace péripersonnel -- Intention et apprentissage action-effet}\newline
+	Dans le cadre idéomoteur, les associations action-effet semblent mieux acquises ou mobilisées dans l'action intentionnelle (choix libre) que déclenchée par un stimulus (choix forcé). Ce projet teste si l'intention renforce l'apprentissage des effets d'un outil, son incorporation au schéma corporel et l'extension de l'espace péripersonnel. \\
 \end{SectionTable}
 
 % --- Publications ---
+\enlargethispage{2\baselineskip}
 \begin{SectionTable}{\headingfont Publications}
 	Articles &
 	\textbf{Sabek, H.}, Heurley, L. P., Brunel, L., Vanborren, H., Brouillet, T., \& Dru, V. (2025).
@@ -146,6 +147,13 @@
 	\textit{Current Psychology}.
 	\href{https://doi.org/10.1007/s12144-023-04995-2}{doi:10.1007/s12144-023-04995-2}
 	\metric{IF 2022 : 2,8 ; Q2 Psychologie}\\
+
+	Remerciements &
+	Greenhouse-Tucknott, A., Foucault, C., Buot, A., \& Meyniel, F. (2026).
+	Pupil dynamics reflect uncertainty-driven adjustments of probability learning.
+	\textit{PLOS Computational Biology}, \textit{22}(11), e1014064.
+	\href{https://doi.org/10.1371/journal.pcbi.1014064}{doi:10.1371/journal.pcbi.1014064}
+	\metric{recueil des données}\\
 \end{SectionTable}
 
 % --- Communications ---
@@ -223,7 +231,7 @@
 % --- Formations ---
 \begin{SectionTable}{\headingfont Formations complémentaires}
 	2024 (12 h) & \textbf{Analyse de signaux (électro-)physiologiques : aspects théoriques et pragmatiques} -- Université Paris Nanterre (M. Beaurenaut, R. Mennella) \\
-	2023 (25,5 h) & \textbf{Open Brain School : neuroimagerie et électrophysiologie} -- Institut du Cerveau, plateforme CENIR (EEG/MEG, IRMf, enregistrements intracrâniens, méthodes de stimulation) \\
+	2023 (25,5 h) & \textbf{Open Brain School : neuroimagerie et électrophysiologie} -- Institut du Cerveau, CENIR (EEG/MEG, IRMf, enregistrements intracrâniens, stimulation) \\
 	2023 (24 h) & \textbf{Capture et analyse du mouvement (Qualisys, centrales inertielles, MATLAB)} -- Université Paris-Saclay (I. Siegler) \\
 	2023 (25 h) & \textbf{Python for Data Science, AI \& Development} -- IBM, Coursera \\
 \end{SectionTable}
@@ -247,8 +255,8 @@
 \end{SectionTable}
 
 % --- Références ---
-\enlargethispage{2\baselineskip}
-\begin{SectionTable}{\headingfont Références}
+\enlargethispage{3\baselineskip}
+\begin{SectionTable}{\headingfont Références\hfill{\small\color{darkgray} Mis à jour le \today}}
 	Directeur de thèse &
 	\textbf{Dr Loïc Heurley} (MCF-HDR) -- Univ. Montpellier 3 -- \href{mailto:heurleyloic@yahoo.fr}{heurleyloic@yahoo.fr} \\
 	Comité de thèse &
@@ -256,8 +264,5 @@
 	Président du jury &
 	\textbf{Pr Yves Rossetti} (PU-PH) -- CRNL, Inserm, Lyon -- \href{mailto:yves.rossetti@inserm.fr}{yves.rossetti@inserm.fr} \\
 \end{SectionTable}
-
-\vfill
-\hfill {\small\color{darkgray} Mis à jour le \today}
 
 \end{document}

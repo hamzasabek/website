@@ -284,7 +284,11 @@ function splitRowColumns(row) {
 }
 
 function extractHeadingAndFootnote(rawTitle) {
-  let titleStr = rawTitle.replace(/\\headingfont\b/g, '').replace(/\\Huge\b/g, '').trim();
+  let titleStr = rawTitle
+    .replace(/\\headingfont\b/g, '')
+    .replace(/\\Huge\b/g, '')
+    .replace(/\\hfill[\s\S]*$/, '') // drop right-aligned extras such as "Last updated \today"
+    .trim();
   let footnoteTokens = null;
 
   const fnIdx = titleStr.indexOf('\\footnote');
@@ -334,7 +338,8 @@ function extractSectionTables(texBody) {
         if (bulArg) contentRaw = bulArg.content;
       }
       return {
-        label: cleanPlainText(left).trim(),
+        // \par splits a label over two lines in the PDF (e.g. "Research\par 2026 -- ongoing")
+        label: tokensToPlainText(parseInlineLatex(left.replace(/\\par\b\s*/g, ', '))),
         isBullet,
         tokens: parseInlineLatex(contentRaw),
         raw: contentRaw,
